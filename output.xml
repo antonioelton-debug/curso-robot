@@ -1,0 +1,1039 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.2 (Python 3.14.3 on win32)" generated="2026-04-02T16:26:20.775702" rpa="false" schemaversion="5">
+<suite id="s1" name="Preenchimento Correto" source="C:\Users\anton\OneDrive\Documentos\Cursos\Alura\robot-framework-testes-padrao-bdd\curso-robot\preenchimento_correto.robot">
+<test id="s1-t1" name="Verificar se ao preencher os campos do formulário corretamente os dados são inseridos na lista e se um novo card é criado no time esperado" line="35">
+<kw name="Dado que eu acesse o Organo" owner="setup_teardown" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:26:21.413042" level="INFO">Opening browser 'Chrome' to base url 'http://localhost:3000/'.</msg>
+<arg>url=http://localhost:3000/</arg>
+<arg>browser=Chrome</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-04-02T16:26:21.412843" elapsed="1.139666"/>
+</kw>
+<status status="PASS" start="2026-04-02T16:26:21.412024" elapsed="1.140731"/>
+</kw>
+<kw name="Dado que eu preencha os campos do formulário">
+<kw name="First Name" owner="FakerLibrary">
+<msg time="2026-04-02T16:26:22.554621" level="INFO">${Nome} = Ana Sophia</msg>
+<var>${Nome}</var>
+<status status="PASS" start="2026-04-02T16:26:22.553876" elapsed="0.000839"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:26:22.555575" level="INFO">Typing text 'Ana Sophia' into text field 'id:form-nome'.</msg>
+<arg>${CAMPO_NOME}</arg>
+<arg>${Nome}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:26:22.554923" elapsed="0.107211"/>
+</kw>
+<kw name="Job" owner="FakerLibrary">
+<msg time="2026-04-02T16:26:22.662606" level="INFO">${Cargo} = Construtor</msg>
+<var>${Cargo}</var>
+<status status="PASS" start="2026-04-02T16:26:22.662356" elapsed="0.000286"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:26:22.662994" level="INFO">Typing text 'Construtor' into text field 'id:form-cargo'.</msg>
+<arg>${CAMPO_CARGO}</arg>
+<arg>${Cargo}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:26:22.662764" elapsed="0.085138"/>
+</kw>
+<kw name="Image Url" owner="FakerLibrary">
+<msg time="2026-04-02T16:26:22.748562" level="INFO">${Imagem} = https://placekitten.com/200/200</msg>
+<var>${Imagem}</var>
+<arg>width=200</arg>
+<arg>height=200</arg>
+<doc>Returns URL to placeholder image
+Example: http://placehold.it/640x480</doc>
+<status status="PASS" start="2026-04-02T16:26:22.748101" elapsed="0.000534"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:26:22.749262" level="INFO">Typing text 'https://placekitten.com/200/200' into text field 'id:form-imagem'.</msg>
+<arg>${CAMPO_IMAGEM}</arg>
+<arg>${Imagem}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:26:22.748876" elapsed="0.158059"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:26:22.907523" level="INFO">Clicking element 'class:lista-suspensa'.</msg>
+<arg>${CAMPO_TIME}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:26:22.907164" elapsed="0.103763"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:26:23.011547" level="INFO">Clicking element '//option[contains(.,'Programação')]'.</msg>
+<arg>${selecionar_times}[0]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:26:23.011212" elapsed="0.049649"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-04-02T16:26:27.062507" level="INFO">Slept 4 seconds.</msg>
+<arg>4s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-04-02T16:26:23.061128" elapsed="4.001509"/>
+</kw>
+<status status="PASS" start="2026-04-02T16:26:22.553350" elapsed="4.509454"/>
+</kw>
+<kw name="E clico no botão &quot;Criar card&quot;">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:26:27.064118" level="INFO">Clicking element 'id:form-botao'.</msg>
+<arg>${BOTAO_CARD}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:26:27.063810" elapsed="0.063979"/>
+</kw>
+<status status="PASS" start="2026-04-02T16:26:27.063409" elapsed="0.064521"/>
+</kw>
+<kw name="Então identifico o card dentro do time esperado">
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:26:27.146969" level="INFO">Element 'class:colaborador' is displayed.</msg>
+<arg>class:colaborador</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="PASS" start="2026-04-02T16:26:27.129013" elapsed="0.018089"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-04-02T16:26:32.147871" level="INFO">Slept 5 seconds.</msg>
+<arg>5s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-04-02T16:26:27.147327" elapsed="5.000671"/>
+</kw>
+<status status="PASS" start="2026-04-02T16:26:27.128578" elapsed="5.019541"/>
+</kw>
+<kw name="Fechar o navegador" owner="setup_teardown" type="TEARDOWN">
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-04-02T16:26:32.149090" elapsed="2.177785"/>
+</kw>
+<status status="PASS" start="2026-04-02T16:26:32.148703" elapsed="2.178534"/>
+</kw>
+<status status="PASS" start="2026-04-02T16:26:21.411171" elapsed="12.916848"/>
+</test>
+<test id="s1-t2" name="Verificar se é possível criar mais de um card se preenchermos os campos corretamente" line="42">
+<kw name="Dado que eu acesse o Organo" owner="setup_teardown" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:26:34.329359" level="INFO">Opening browser 'Chrome' to base url 'http://localhost:3000/'.</msg>
+<arg>url=http://localhost:3000/</arg>
+<arg>browser=Chrome</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-04-02T16:26:34.329197" elapsed="1.639684"/>
+</kw>
+<status status="PASS" start="2026-04-02T16:26:34.328978" elapsed="1.640168"/>
+</kw>
+<kw name="Dado que eu preencha os campos do formulário">
+<kw name="First Name" owner="FakerLibrary">
+<msg time="2026-04-02T16:26:35.970585" level="INFO">${Nome} = Kamilly</msg>
+<var>${Nome}</var>
+<status status="PASS" start="2026-04-02T16:26:35.970246" elapsed="0.000406"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:26:35.971390" level="INFO">Typing text 'Kamilly' into text field 'id:form-nome'.</msg>
+<arg>${CAMPO_NOME}</arg>
+<arg>${Nome}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:26:35.970910" elapsed="0.118542"/>
+</kw>
+<kw name="Job" owner="FakerLibrary">
+<msg time="2026-04-02T16:26:36.090045" level="INFO">${Cargo} = Lavador de veículos</msg>
+<var>${Cargo}</var>
+<status status="PASS" start="2026-04-02T16:26:36.089729" elapsed="0.000359"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:26:36.090493" level="INFO">Typing text 'Lavador de veículos' into text field 'id:form-cargo'.</msg>
+<arg>${CAMPO_CARGO}</arg>
+<arg>${Cargo}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:26:36.090231" elapsed="0.100144"/>
+</kw>
+<kw name="Image Url" owner="FakerLibrary">
+<msg time="2026-04-02T16:26:36.191005" level="INFO">${Imagem} = https://placekitten.com/200/200</msg>
+<var>${Imagem}</var>
+<arg>width=200</arg>
+<arg>height=200</arg>
+<doc>Returns URL to placeholder image
+Example: http://placehold.it/640x480</doc>
+<status status="PASS" start="2026-04-02T16:26:36.190614" elapsed="0.000420"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:26:36.191360" level="INFO">Typing text 'https://placekitten.com/200/200' into text field 'id:form-imagem'.</msg>
+<arg>${CAMPO_IMAGEM}</arg>
+<arg>${Imagem}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:26:36.191143" elapsed="0.104183"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:26:36.295725" level="INFO">Clicking element 'class:lista-suspensa'.</msg>
+<arg>${CAMPO_TIME}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:26:36.295505" elapsed="0.106978"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:26:36.403261" level="INFO">Clicking element '//option[contains(.,'Programação')]'.</msg>
+<arg>${selecionar_times}[0]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:26:36.402841" elapsed="0.038716"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-04-02T16:26:40.442529" level="INFO">Slept 4 seconds.</msg>
+<arg>4s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-04-02T16:26:36.441771" elapsed="4.001084"/>
+</kw>
+<status status="PASS" start="2026-04-02T16:26:35.969782" elapsed="4.473317"/>
+</kw>
+<kw name="E clico no botão &quot;Criar card&quot;">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:26:40.444066" level="INFO">Clicking element 'id:form-botao'.</msg>
+<arg>${BOTAO_CARD}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:26:40.443890" elapsed="0.073575"/>
+</kw>
+<status status="PASS" start="2026-04-02T16:26:40.443525" elapsed="0.074065"/>
+</kw>
+<kw name="Então identificar 3 cards no time esperado">
+<for flavor="IN RANGE">
+<iter>
+<kw name="Dado que eu preencha os campos do formulário">
+<kw name="First Name" owner="FakerLibrary">
+<msg time="2026-04-02T16:26:40.519183" level="INFO">${Nome} = Hellena</msg>
+<var>${Nome}</var>
+<status status="PASS" start="2026-04-02T16:26:40.519048" elapsed="0.000172"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:26:40.519517" level="INFO">Typing text 'Hellena' into text field 'id:form-nome'.</msg>
+<arg>${CAMPO_NOME}</arg>
+<arg>${Nome}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:26:40.519318" elapsed="0.066214"/>
+</kw>
+<kw name="Job" owner="FakerLibrary">
+<msg time="2026-04-02T16:26:40.585979" level="INFO">${Cargo} = Físico nuclear</msg>
+<var>${Cargo}</var>
+<status status="PASS" start="2026-04-02T16:26:40.585755" elapsed="0.000284"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:26:40.586389" level="INFO">Typing text 'Físico nuclear' into text field 'id:form-cargo'.</msg>
+<arg>${CAMPO_CARGO}</arg>
+<arg>${Cargo}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:26:40.586174" elapsed="0.067504"/>
+</kw>
+<kw name="Image Url" owner="FakerLibrary">
+<msg time="2026-04-02T16:26:40.654523" level="INFO">${Imagem} = https://placekitten.com/200/200</msg>
+<var>${Imagem}</var>
+<arg>width=200</arg>
+<arg>height=200</arg>
+<doc>Returns URL to placeholder image
+Example: http://placehold.it/640x480</doc>
+<status status="PASS" start="2026-04-02T16:26:40.653946" elapsed="0.000628"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:26:40.655104" level="INFO">Typing text 'https://placekitten.com/200/200' into text field 'id:form-imagem'.</msg>
+<arg>${CAMPO_IMAGEM}</arg>
+<arg>${Imagem}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:26:40.654796" elapsed="0.072317"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:26:40.727684" level="INFO">Clicking element 'class:lista-suspensa'.</msg>
+<arg>${CAMPO_TIME}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:26:40.727367" elapsed="0.063005"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:26:40.790774" level="INFO">Clicking element '//option[contains(.,'Programação')]'.</msg>
+<arg>${selecionar_times}[0]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:26:40.790549" elapsed="0.042610"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-04-02T16:26:44.834334" level="INFO">Slept 4 seconds.</msg>
+<arg>4s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-04-02T16:26:40.833449" elapsed="4.001053"/>
+</kw>
+<status status="PASS" start="2026-04-02T16:26:40.518797" elapsed="4.315858"/>
+</kw>
+<kw name="E clico no botão &quot;Criar card&quot;">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:26:44.835347" level="INFO">Clicking element 'id:form-botao'.</msg>
+<arg>${BOTAO_CARD}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:26:44.835165" elapsed="0.041217"/>
+</kw>
+<status status="PASS" start="2026-04-02T16:26:44.834854" elapsed="0.041724"/>
+</kw>
+<var name="${i}">1</var>
+<status status="PASS" start="2026-04-02T16:26:40.518586" elapsed="4.358044"/>
+</iter>
+<iter>
+<kw name="Dado que eu preencha os campos do formulário">
+<kw name="First Name" owner="FakerLibrary">
+<msg time="2026-04-02T16:26:44.877425" level="INFO">${Nome} = Laís</msg>
+<var>${Nome}</var>
+<status status="PASS" start="2026-04-02T16:26:44.877272" elapsed="0.000181"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:26:44.877775" level="INFO">Typing text 'Laís' into text field 'id:form-nome'.</msg>
+<arg>${CAMPO_NOME}</arg>
+<arg>${Nome}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:26:44.877552" elapsed="0.082656"/>
+</kw>
+<kw name="Job" owner="FakerLibrary">
+<msg time="2026-04-02T16:26:44.960856" level="INFO">${Cargo} = Engenheiro agrimensor</msg>
+<var>${Cargo}</var>
+<status status="PASS" start="2026-04-02T16:26:44.960549" elapsed="0.000351"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:26:44.961344" level="INFO">Typing text 'Engenheiro agrimensor' into text field 'id:form-cargo'.</msg>
+<arg>${CAMPO_CARGO}</arg>
+<arg>${Cargo}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:26:44.961064" elapsed="0.074872"/>
+</kw>
+<kw name="Image Url" owner="FakerLibrary">
+<msg time="2026-04-02T16:26:45.036506" level="INFO">${Imagem} = https://dummyimage.com/200x200</msg>
+<var>${Imagem}</var>
+<arg>width=200</arg>
+<arg>height=200</arg>
+<doc>Returns URL to placeholder image
+Example: http://placehold.it/640x480</doc>
+<status status="PASS" start="2026-04-02T16:26:45.036121" elapsed="0.000427"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:26:45.036920" level="INFO">Typing text 'https://dummyimage.com/200x200' into text field 'id:form-imagem'.</msg>
+<arg>${CAMPO_IMAGEM}</arg>
+<arg>${Imagem}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:26:45.036681" elapsed="0.104526"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:26:45.141894" level="INFO">Clicking element 'class:lista-suspensa'.</msg>
+<arg>${CAMPO_TIME}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:26:45.141519" elapsed="0.072930"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:26:45.215003" level="INFO">Clicking element '//option[contains(.,'Programação')]'.</msg>
+<arg>${selecionar_times}[0]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:26:45.214721" elapsed="0.033072"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-04-02T16:26:49.248495" level="INFO">Slept 4 seconds.</msg>
+<arg>4s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-04-02T16:26:45.248023" elapsed="4.000644"/>
+</kw>
+<status status="PASS" start="2026-04-02T16:26:44.877053" elapsed="4.371733"/>
+</kw>
+<kw name="E clico no botão &quot;Criar card&quot;">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:26:49.249497" level="INFO">Clicking element 'id:form-botao'.</msg>
+<arg>${BOTAO_CARD}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:26:49.249281" elapsed="0.047799"/>
+</kw>
+<status status="PASS" start="2026-04-02T16:26:49.248988" elapsed="0.048234"/>
+</kw>
+<var name="${i}">2</var>
+<status status="PASS" start="2026-04-02T16:26:44.876868" elapsed="4.420401"/>
+</iter>
+<var>${i}</var>
+<value>1</value>
+<value>3</value>
+<status status="PASS" start="2026-04-02T16:26:40.518314" elapsed="8.779026"/>
+</for>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-04-02T16:26:59.298412" level="INFO">Slept 10 seconds.</msg>
+<arg>10s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-04-02T16:26:49.297557" elapsed="10.001051"/>
+</kw>
+<status status="PASS" start="2026-04-02T16:26:40.518028" elapsed="18.780832"/>
+</kw>
+<kw name="Fechar o navegador" owner="setup_teardown" type="TEARDOWN">
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-04-02T16:26:59.299822" elapsed="2.173753"/>
+</kw>
+<status status="PASS" start="2026-04-02T16:26:59.299453" elapsed="2.174267"/>
+</kw>
+<status status="PASS" start="2026-04-02T16:26:34.328568" elapsed="27.145345"/>
+</test>
+<test id="s1-t3" name="Verificar se é possível criar um card para cada time disponível se preenchermos os campos corretamente" line="47">
+<kw name="Dado que eu acesse o Organo" owner="setup_teardown" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:27:01.475577" level="INFO">Opening browser 'Chrome' to base url 'http://localhost:3000/'.</msg>
+<arg>url=http://localhost:3000/</arg>
+<arg>browser=Chrome</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-04-02T16:27:01.475387" elapsed="1.611782"/>
+</kw>
+<status status="PASS" start="2026-04-02T16:27:01.475109" elapsed="1.612350"/>
+</kw>
+<kw name="Dado que eu preencha os campos do formulário">
+<kw name="First Name" owner="FakerLibrary">
+<msg time="2026-04-02T16:27:03.088998" level="INFO">${Nome} = Aurora</msg>
+<var>${Nome}</var>
+<status status="PASS" start="2026-04-02T16:27:03.088674" elapsed="0.000375"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:27:03.089555" level="INFO">Typing text 'Aurora' into text field 'id:form-nome'.</msg>
+<arg>${CAMPO_NOME}</arg>
+<arg>${Nome}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:27:03.089227" elapsed="0.148587"/>
+</kw>
+<kw name="Job" owner="FakerLibrary">
+<msg time="2026-04-02T16:27:03.238655" level="INFO">${Cargo} = Babysitter</msg>
+<var>${Cargo}</var>
+<status status="PASS" start="2026-04-02T16:27:03.238290" elapsed="0.000421"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:27:03.239194" level="INFO">Typing text 'Babysitter' into text field 'id:form-cargo'.</msg>
+<arg>${CAMPO_CARGO}</arg>
+<arg>${Cargo}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:27:03.238918" elapsed="0.092201"/>
+</kw>
+<kw name="Image Url" owner="FakerLibrary">
+<msg time="2026-04-02T16:27:03.331852" level="INFO">${Imagem} = https://dummyimage.com/200x200</msg>
+<var>${Imagem}</var>
+<arg>width=200</arg>
+<arg>height=200</arg>
+<doc>Returns URL to placeholder image
+Example: http://placehold.it/640x480</doc>
+<status status="PASS" start="2026-04-02T16:27:03.331375" elapsed="0.000531"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:27:03.332558" level="INFO">Typing text 'https://dummyimage.com/200x200' into text field 'id:form-imagem'.</msg>
+<arg>${CAMPO_IMAGEM}</arg>
+<arg>${Imagem}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:27:03.332132" elapsed="0.109661"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:27:03.442425" level="INFO">Clicking element 'class:lista-suspensa'.</msg>
+<arg>${CAMPO_TIME}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:27:03.442083" elapsed="0.094729"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:27:03.537776" level="INFO">Clicking element '//option[contains(.,'Programação')]'.</msg>
+<arg>${selecionar_times}[0]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:27:03.537147" elapsed="0.037743"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-04-02T16:27:07.576081" level="INFO">Slept 4 seconds.</msg>
+<arg>4s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-04-02T16:27:03.575142" elapsed="4.001086"/>
+</kw>
+<status status="PASS" start="2026-04-02T16:27:03.088111" elapsed="4.488217"/>
+</kw>
+<kw name="Então criar e identificar um card em cada time disponível">
+<for flavor="IN ENUMERATE">
+<iter>
+<kw name="Dado que eu preencha os campos do formulário">
+<kw name="First Name" owner="FakerLibrary">
+<msg time="2026-04-02T16:27:07.577905" level="INFO">${Nome} = Anthony</msg>
+<var>${Nome}</var>
+<status status="PASS" start="2026-04-02T16:27:07.577716" elapsed="0.000212"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:27:07.578221" level="INFO">Typing text 'Anthony' into text field 'id:form-nome'.</msg>
+<arg>${CAMPO_NOME}</arg>
+<arg>${Nome}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:27:07.578023" elapsed="0.089469"/>
+</kw>
+<kw name="Job" owner="FakerLibrary">
+<msg time="2026-04-02T16:27:07.667958" level="INFO">${Cargo} = Recepcionista</msg>
+<var>${Cargo}</var>
+<status status="PASS" start="2026-04-02T16:27:07.667707" elapsed="0.000285"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:27:07.668346" level="INFO">Typing text 'Recepcionista' into text field 'id:form-cargo'.</msg>
+<arg>${CAMPO_CARGO}</arg>
+<arg>${Cargo}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:27:07.668108" elapsed="0.060108"/>
+</kw>
+<kw name="Image Url" owner="FakerLibrary">
+<msg time="2026-04-02T16:27:07.729364" level="INFO">${Imagem} = https://placekitten.com/200/200</msg>
+<var>${Imagem}</var>
+<arg>width=200</arg>
+<arg>height=200</arg>
+<doc>Returns URL to placeholder image
+Example: http://placehold.it/640x480</doc>
+<status status="PASS" start="2026-04-02T16:27:07.728468" elapsed="0.001019"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:27:07.730087" level="INFO">Typing text 'https://placekitten.com/200/200' into text field 'id:form-imagem'.</msg>
+<arg>${CAMPO_IMAGEM}</arg>
+<arg>${Imagem}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:27:07.729681" elapsed="0.080835"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:27:07.811103" level="INFO">Clicking element 'class:lista-suspensa'.</msg>
+<arg>${CAMPO_TIME}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:27:07.810762" elapsed="0.053793"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:27:07.865201" level="INFO">Clicking element '//option[contains(.,'Programação')]'.</msg>
+<arg>${selecionar_times}[0]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:27:07.864799" elapsed="0.035938"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-04-02T16:27:11.901803" level="INFO">Slept 4 seconds.</msg>
+<arg>4s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-04-02T16:27:07.900937" elapsed="4.000994"/>
+</kw>
+<status status="PASS" start="2026-04-02T16:27:07.577515" elapsed="4.324530"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:27:11.902480" level="INFO">Clicking element '//option[contains(.,'Programação')]'.</msg>
+<arg>${time}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:27:11.902216" elapsed="0.015125"/>
+</kw>
+<kw name="E clico no botão &quot;Criar card&quot;">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:27:11.917939" level="INFO">Clicking element 'id:form-botao'.</msg>
+<arg>${BOTAO_CARD}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:27:11.917744" elapsed="0.055511"/>
+</kw>
+<status status="PASS" start="2026-04-02T16:27:11.917528" elapsed="0.055860"/>
+</kw>
+<var name="${indice}">0</var>
+<var name="${time}">//option[contains(.,'Programação')]</var>
+<status status="PASS" start="2026-04-02T16:27:07.577397" elapsed="4.396036"/>
+</iter>
+<iter>
+<kw name="Dado que eu preencha os campos do formulário">
+<kw name="First Name" owner="FakerLibrary">
+<msg time="2026-04-02T16:27:11.974230" level="INFO">${Nome} = Hadassa</msg>
+<var>${Nome}</var>
+<status status="PASS" start="2026-04-02T16:27:11.974060" elapsed="0.000195"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:27:11.974518" level="INFO">Typing text 'Hadassa' into text field 'id:form-nome'.</msg>
+<arg>${CAMPO_NOME}</arg>
+<arg>${Nome}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:27:11.974340" elapsed="0.054586"/>
+</kw>
+<kw name="Job" owner="FakerLibrary">
+<msg time="2026-04-02T16:27:12.029535" level="INFO">${Cargo} = Manobrista</msg>
+<var>${Cargo}</var>
+<status status="PASS" start="2026-04-02T16:27:12.029212" elapsed="0.000380"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:27:12.030147" level="INFO">Typing text 'Manobrista' into text field 'id:form-cargo'.</msg>
+<arg>${CAMPO_CARGO}</arg>
+<arg>${Cargo}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:27:12.029759" elapsed="0.079684"/>
+</kw>
+<kw name="Image Url" owner="FakerLibrary">
+<msg time="2026-04-02T16:27:12.110271" level="INFO">${Imagem} = https://dummyimage.com/200x200</msg>
+<var>${Imagem}</var>
+<arg>width=200</arg>
+<arg>height=200</arg>
+<doc>Returns URL to placeholder image
+Example: http://placehold.it/640x480</doc>
+<status status="PASS" start="2026-04-02T16:27:12.109826" elapsed="0.000485"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:27:12.110697" level="INFO">Typing text 'https://dummyimage.com/200x200' into text field 'id:form-imagem'.</msg>
+<arg>${CAMPO_IMAGEM}</arg>
+<arg>${Imagem}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:27:12.110452" elapsed="0.075491"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:27:12.186414" level="INFO">Clicking element 'class:lista-suspensa'.</msg>
+<arg>${CAMPO_TIME}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:27:12.186156" elapsed="0.061049"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:27:12.247816" level="INFO">Clicking element '//option[contains(.,'Programação')]'.</msg>
+<arg>${selecionar_times}[0]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:27:12.247444" elapsed="0.040692"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-04-02T16:27:16.289253" level="INFO">Slept 4 seconds.</msg>
+<arg>4s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-04-02T16:27:12.288617" elapsed="4.000745"/>
+</kw>
+<status status="PASS" start="2026-04-02T16:27:11.973802" elapsed="4.315652"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:27:16.289850" level="INFO">Clicking element '//option[contains(.,'Front-End')]'.</msg>
+<arg>${time}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:27:16.289591" elapsed="0.020261"/>
+</kw>
+<kw name="E clico no botão &quot;Criar card&quot;">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:27:16.310784" level="INFO">Clicking element 'id:form-botao'.</msg>
+<arg>${BOTAO_CARD}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:27:16.310524" elapsed="0.044120"/>
+</kw>
+<status status="PASS" start="2026-04-02T16:27:16.310140" elapsed="0.044668"/>
+</kw>
+<var name="${indice}">1</var>
+<var name="${time}">//option[contains(.,'Front-End')]</var>
+<status status="PASS" start="2026-04-02T16:27:11.973619" elapsed="4.381247"/>
+</iter>
+<iter>
+<kw name="Dado que eu preencha os campos do formulário">
+<kw name="First Name" owner="FakerLibrary">
+<msg time="2026-04-02T16:27:16.355807" level="INFO">${Nome} = Marina</msg>
+<var>${Nome}</var>
+<status status="PASS" start="2026-04-02T16:27:16.355670" elapsed="0.000170"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:27:16.356118" level="INFO">Typing text 'Marina' into text field 'id:form-nome'.</msg>
+<arg>${CAMPO_NOME}</arg>
+<arg>${Nome}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:27:16.355943" elapsed="0.061053"/>
+</kw>
+<kw name="Job" owner="FakerLibrary">
+<msg time="2026-04-02T16:27:16.417411" level="INFO">${Cargo} = Engenheiro de supply chain ou logística</msg>
+<var>${Cargo}</var>
+<status status="PASS" start="2026-04-02T16:27:16.417191" elapsed="0.000249"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:27:16.417763" level="INFO">Typing text 'Engenheiro de supply chain ou logística' into text field 'id:form-cargo'.</msg>
+<arg>${CAMPO_CARGO}</arg>
+<arg>${Cargo}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:27:16.417564" elapsed="0.080612"/>
+</kw>
+<kw name="Image Url" owner="FakerLibrary">
+<msg time="2026-04-02T16:27:16.498930" level="INFO">${Imagem} = https://picsum.photos/200/200</msg>
+<var>${Imagem}</var>
+<arg>width=200</arg>
+<arg>height=200</arg>
+<doc>Returns URL to placeholder image
+Example: http://placehold.it/640x480</doc>
+<status status="PASS" start="2026-04-02T16:27:16.498445" elapsed="0.000523"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:27:16.499398" level="INFO">Typing text 'https://picsum.photos/200/200' into text field 'id:form-imagem'.</msg>
+<arg>${CAMPO_IMAGEM}</arg>
+<arg>${Imagem}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:27:16.499135" elapsed="0.089021"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:27:16.588738" level="INFO">Clicking element 'class:lista-suspensa'.</msg>
+<arg>${CAMPO_TIME}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:27:16.588402" elapsed="0.069950"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:27:16.659093" level="INFO">Clicking element '//option[contains(.,'Programação')]'.</msg>
+<arg>${selecionar_times}[0]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:27:16.658707" elapsed="0.028896"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-04-02T16:27:20.688651" level="INFO">Slept 4 seconds.</msg>
+<arg>4s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-04-02T16:27:16.687846" elapsed="4.000989"/>
+</kw>
+<status status="PASS" start="2026-04-02T16:27:16.355439" elapsed="4.333706"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:27:20.689986" level="INFO">Clicking element '//option[contains(.,'Data Science')]'.</msg>
+<arg>${time}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:27:20.689367" elapsed="0.027675"/>
+</kw>
+<kw name="E clico no botão &quot;Criar card&quot;">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:27:20.717714" level="INFO">Clicking element 'id:form-botao'.</msg>
+<arg>${BOTAO_CARD}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:27:20.717514" elapsed="0.051457"/>
+</kw>
+<status status="PASS" start="2026-04-02T16:27:20.717275" elapsed="0.051822"/>
+</kw>
+<var name="${indice}">2</var>
+<var name="${time}">//option[contains(.,'Data Science')]</var>
+<status status="PASS" start="2026-04-02T16:27:16.355210" elapsed="4.413926"/>
+</iter>
+<iter>
+<kw name="Dado que eu preencha os campos do formulário">
+<kw name="First Name" owner="FakerLibrary">
+<msg time="2026-04-02T16:27:20.769897" level="INFO">${Nome} = Rafaela</msg>
+<var>${Nome}</var>
+<status status="PASS" start="2026-04-02T16:27:20.769701" elapsed="0.000236"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:27:20.770367" level="INFO">Typing text 'Rafaela' into text field 'id:form-nome'.</msg>
+<arg>${CAMPO_NOME}</arg>
+<arg>${Nome}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:27:20.770080" elapsed="0.086893"/>
+</kw>
+<kw name="Job" owner="FakerLibrary">
+<msg time="2026-04-02T16:27:20.857339" level="INFO">${Cargo} = Lutador de luta livre</msg>
+<var>${Cargo}</var>
+<status status="PASS" start="2026-04-02T16:27:20.857160" elapsed="0.000203"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:27:20.857643" level="INFO">Typing text 'Lutador de luta livre' into text field 'id:form-cargo'.</msg>
+<arg>${CAMPO_CARGO}</arg>
+<arg>${Cargo}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:27:20.857463" elapsed="0.072433"/>
+</kw>
+<kw name="Image Url" owner="FakerLibrary">
+<msg time="2026-04-02T16:27:20.930793" level="INFO">${Imagem} = https://placekitten.com/200/200</msg>
+<var>${Imagem}</var>
+<arg>width=200</arg>
+<arg>height=200</arg>
+<doc>Returns URL to placeholder image
+Example: http://placehold.it/640x480</doc>
+<status status="PASS" start="2026-04-02T16:27:20.930095" elapsed="0.000730"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:27:20.931132" level="INFO">Typing text 'https://placekitten.com/200/200' into text field 'id:form-imagem'.</msg>
+<arg>${CAMPO_IMAGEM}</arg>
+<arg>${Imagem}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:27:20.930951" elapsed="0.080129"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:27:21.011585" level="INFO">Clicking element 'class:lista-suspensa'.</msg>
+<arg>${CAMPO_TIME}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:27:21.011300" elapsed="0.063841"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:27:21.075669" level="INFO">Clicking element '//option[contains(.,'Programação')]'.</msg>
+<arg>${selecionar_times}[0]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:27:21.075373" elapsed="0.022313"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-04-02T16:27:25.098462" level="INFO">Slept 4 seconds.</msg>
+<arg>4s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-04-02T16:27:21.097849" elapsed="4.000753"/>
+</kw>
+<status status="PASS" start="2026-04-02T16:27:20.769475" elapsed="4.329251"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:27:25.099352" level="INFO">Clicking element '//option[contains(.,'Devops')]'.</msg>
+<arg>${time}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:27:25.098908" elapsed="0.029043"/>
+</kw>
+<kw name="E clico no botão &quot;Criar card&quot;">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:27:25.128996" level="INFO">Clicking element 'id:form-botao'.</msg>
+<arg>${BOTAO_CARD}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:27:25.128656" elapsed="0.065225"/>
+</kw>
+<status status="PASS" start="2026-04-02T16:27:25.128237" elapsed="0.065830"/>
+</kw>
+<var name="${indice}">3</var>
+<var name="${time}">//option[contains(.,'Devops')]</var>
+<status status="PASS" start="2026-04-02T16:27:20.769310" elapsed="4.424818"/>
+</iter>
+<iter>
+<kw name="Dado que eu preencha os campos do formulário">
+<kw name="First Name" owner="FakerLibrary">
+<msg time="2026-04-02T16:27:25.195659" level="INFO">${Nome} = Lunna</msg>
+<var>${Nome}</var>
+<status status="PASS" start="2026-04-02T16:27:25.195167" elapsed="0.000585"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:27:25.196573" level="INFO">Typing text 'Lunna' into text field 'id:form-nome'.</msg>
+<arg>${CAMPO_NOME}</arg>
+<arg>${Nome}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:27:25.196032" elapsed="0.076919"/>
+</kw>
+<kw name="Job" owner="FakerLibrary">
+<msg time="2026-04-02T16:27:25.273562" level="INFO">${Cargo} = Entalhador</msg>
+<var>${Cargo}</var>
+<status status="PASS" start="2026-04-02T16:27:25.273278" elapsed="0.000312"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:27:25.273985" level="INFO">Typing text 'Entalhador' into text field 'id:form-cargo'.</msg>
+<arg>${CAMPO_CARGO}</arg>
+<arg>${Cargo}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:27:25.273720" elapsed="0.094788"/>
+</kw>
+<kw name="Image Url" owner="FakerLibrary">
+<msg time="2026-04-02T16:27:25.369132" level="INFO">${Imagem} = https://picsum.photos/200/200</msg>
+<var>${Imagem}</var>
+<arg>width=200</arg>
+<arg>height=200</arg>
+<doc>Returns URL to placeholder image
+Example: http://placehold.it/640x480</doc>
+<status status="PASS" start="2026-04-02T16:27:25.368751" elapsed="0.000414"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:27:25.369502" level="INFO">Typing text 'https://picsum.photos/200/200' into text field 'id:form-imagem'.</msg>
+<arg>${CAMPO_IMAGEM}</arg>
+<arg>${Imagem}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:27:25.369301" elapsed="0.097065"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:27:25.467133" level="INFO">Clicking element 'class:lista-suspensa'.</msg>
+<arg>${CAMPO_TIME}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:27:25.466701" elapsed="0.074295"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:27:25.541497" level="INFO">Clicking element '//option[contains(.,'Programação')]'.</msg>
+<arg>${selecionar_times}[0]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:27:25.541235" elapsed="0.031872"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-04-02T16:27:29.573887" level="INFO">Slept 4 seconds.</msg>
+<arg>4s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-04-02T16:27:25.573339" elapsed="4.000659"/>
+</kw>
+<status status="PASS" start="2026-04-02T16:27:25.194670" elapsed="4.379418"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:27:29.574427" level="INFO">Clicking element '//option[contains(.,'UX e Design')]'.</msg>
+<arg>${time}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:27:29.574210" elapsed="0.020171"/>
+</kw>
+<kw name="E clico no botão &quot;Criar card&quot;">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:27:29.594952" level="INFO">Clicking element 'id:form-botao'.</msg>
+<arg>${BOTAO_CARD}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:27:29.594791" elapsed="0.046178"/>
+</kw>
+<status status="PASS" start="2026-04-02T16:27:29.594576" elapsed="0.046495"/>
+</kw>
+<var name="${indice}">4</var>
+<var name="${time}">//option[contains(.,'UX e Design')]</var>
+<status status="PASS" start="2026-04-02T16:27:25.194389" elapsed="4.446715"/>
+</iter>
+<iter>
+<kw name="Dado que eu preencha os campos do formulário">
+<kw name="First Name" owner="FakerLibrary">
+<msg time="2026-04-02T16:27:29.641709" level="INFO">${Nome} = Milena</msg>
+<var>${Nome}</var>
+<status status="PASS" start="2026-04-02T16:27:29.641572" elapsed="0.000162"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:27:29.641992" level="INFO">Typing text 'Milena' into text field 'id:form-nome'.</msg>
+<arg>${CAMPO_NOME}</arg>
+<arg>${Nome}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:27:29.641815" elapsed="0.055097"/>
+</kw>
+<kw name="Job" owner="FakerLibrary">
+<msg time="2026-04-02T16:27:29.697399" level="INFO">${Cargo} = Engenheiro sanitarista</msg>
+<var>${Cargo}</var>
+<status status="PASS" start="2026-04-02T16:27:29.697117" elapsed="0.000315"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:27:29.697747" level="INFO">Typing text 'Engenheiro sanitarista' into text field 'id:form-cargo'.</msg>
+<arg>${CAMPO_CARGO}</arg>
+<arg>${Cargo}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:27:29.697540" elapsed="0.061085"/>
+</kw>
+<kw name="Image Url" owner="FakerLibrary">
+<msg time="2026-04-02T16:27:29.759295" level="INFO">${Imagem} = https://placekitten.com/200/200</msg>
+<var>${Imagem}</var>
+<arg>width=200</arg>
+<arg>height=200</arg>
+<doc>Returns URL to placeholder image
+Example: http://placehold.it/640x480</doc>
+<status status="PASS" start="2026-04-02T16:27:29.758904" elapsed="0.000429"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:27:29.759735" level="INFO">Typing text 'https://placekitten.com/200/200' into text field 'id:form-imagem'.</msg>
+<arg>${CAMPO_IMAGEM}</arg>
+<arg>${Imagem}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:27:29.759506" elapsed="0.068343"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:27:29.828386" level="INFO">Clicking element 'class:lista-suspensa'.</msg>
+<arg>${CAMPO_TIME}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:27:29.828088" elapsed="0.072770"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:27:29.901407" level="INFO">Clicking element '//option[contains(.,'Programação')]'.</msg>
+<arg>${selecionar_times}[0]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:27:29.901084" elapsed="0.057552"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-04-02T16:27:33.959356" level="INFO">Slept 4 seconds.</msg>
+<arg>4s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-04-02T16:27:29.958806" elapsed="4.000687"/>
+</kw>
+<status status="PASS" start="2026-04-02T16:27:29.641385" elapsed="4.318233"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:27:33.960028" level="INFO">Clicking element '//option[contains(.,'Mobile')]'.</msg>
+<arg>${time}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:27:33.959773" elapsed="0.020049"/>
+</kw>
+<kw name="E clico no botão &quot;Criar card&quot;">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:27:33.980425" level="INFO">Clicking element 'id:form-botao'.</msg>
+<arg>${BOTAO_CARD}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:27:33.980264" elapsed="0.042181"/>
+</kw>
+<status status="PASS" start="2026-04-02T16:27:33.980051" elapsed="0.042504"/>
+</kw>
+<var name="${indice}">5</var>
+<var name="${time}">//option[contains(.,'Mobile')]</var>
+<status status="PASS" start="2026-04-02T16:27:29.641245" elapsed="4.381344"/>
+</iter>
+<iter>
+<kw name="Dado que eu preencha os campos do formulário">
+<kw name="First Name" owner="FakerLibrary">
+<msg time="2026-04-02T16:27:34.023284" level="INFO">${Nome} = Maria</msg>
+<var>${Nome}</var>
+<status status="PASS" start="2026-04-02T16:27:34.023157" elapsed="0.000150"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:27:34.023552" level="INFO">Typing text 'Maria' into text field 'id:form-nome'.</msg>
+<arg>${CAMPO_NOME}</arg>
+<arg>${Nome}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:27:34.023388" elapsed="0.053192"/>
+</kw>
+<kw name="Job" owner="FakerLibrary">
+<msg time="2026-04-02T16:27:34.077215" level="INFO">${Cargo} = Necromaquiador</msg>
+<var>${Cargo}</var>
+<status status="PASS" start="2026-04-02T16:27:34.076875" elapsed="0.000381"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:27:34.077668" level="INFO">Typing text 'Necromaquiador' into text field 'id:form-cargo'.</msg>
+<arg>${CAMPO_CARGO}</arg>
+<arg>${Cargo}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:27:34.077393" elapsed="0.064726"/>
+</kw>
+<kw name="Image Url" owner="FakerLibrary">
+<msg time="2026-04-02T16:27:34.142675" level="INFO">${Imagem} = https://picsum.photos/200/200</msg>
+<var>${Imagem}</var>
+<arg>width=200</arg>
+<arg>height=200</arg>
+<doc>Returns URL to placeholder image
+Example: http://placehold.it/640x480</doc>
+<status status="PASS" start="2026-04-02T16:27:34.142298" elapsed="0.000419"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:27:34.143095" level="INFO">Typing text 'https://picsum.photos/200/200' into text field 'id:form-imagem'.</msg>
+<arg>${CAMPO_IMAGEM}</arg>
+<arg>${Imagem}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:27:34.142876" elapsed="0.074237"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:27:34.217704" level="INFO">Clicking element 'class:lista-suspensa'.</msg>
+<arg>${CAMPO_TIME}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:27:34.217360" elapsed="0.069785"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:27:34.287806" level="INFO">Clicking element '//option[contains(.,'Programação')]'.</msg>
+<arg>${selecionar_times}[0]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:27:34.287489" elapsed="0.047061"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-04-02T16:27:38.335467" level="INFO">Slept 4 seconds.</msg>
+<arg>4s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-04-02T16:27:34.334890" elapsed="4.000735"/>
+</kw>
+<status status="PASS" start="2026-04-02T16:27:34.022965" elapsed="4.312808"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:27:38.336466" level="INFO">Clicking element '//option[contains(.,'Inovação e Gestão')]'.</msg>
+<arg>${time}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:27:38.336170" elapsed="0.019484"/>
+</kw>
+<kw name="E clico no botão &quot;Criar card&quot;">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-04-02T16:27:38.356269" level="INFO">Clicking element 'id:form-botao'.</msg>
+<arg>${BOTAO_CARD}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-02T16:27:38.356077" elapsed="0.038538"/>
+</kw>
+<status status="PASS" start="2026-04-02T16:27:38.355863" elapsed="0.038891"/>
+</kw>
+<var name="${indice}">6</var>
+<var name="${time}">//option[contains(.,'Inovação e Gestão')]</var>
+<status status="PASS" start="2026-04-02T16:27:34.022809" elapsed="4.372047"/>
+</iter>
+<var>${indice}</var>
+<var>${time}</var>
+<value>@{selecionar_times}</value>
+<status status="PASS" start="2026-04-02T16:27:07.577198" elapsed="30.817801"/>
+</for>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-04-02T16:27:48.395629" level="INFO">Slept 10 seconds.</msg>
+<arg>10s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-04-02T16:27:38.395156" elapsed="10.000606"/>
+</kw>
+<status status="PASS" start="2026-04-02T16:27:07.576831" elapsed="40.819048"/>
+</kw>
+<kw name="Fechar o navegador" owner="setup_teardown" type="TEARDOWN">
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-04-02T16:27:48.396738" elapsed="2.192192"/>
+</kw>
+<status status="PASS" start="2026-04-02T16:27:48.396391" elapsed="2.192883"/>
+</kw>
+<status status="PASS" start="2026-04-02T16:27:01.474485" elapsed="49.114966"/>
+</test>
+<status status="PASS" start="2026-04-02T16:26:20.777647" elapsed="89.812394"/>
+</suite>
+<statistics>
+<total>
+<stat pass="3" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Preenchimento Correto" id="s1" pass="3" fail="0" skip="0">Preenchimento Correto</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

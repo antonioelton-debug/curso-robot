@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.2 (Python 3.14.3 on win32)" generated="2026-04-06T11:03:16.321948" rpa="false" schemaversion="5">
+<suite id="s1" name="Curso-Robot" source="C:\Users\anton\OneDrive\Documentos\Cursos\Alura\robot-framework-testes-padrao-bdd\curso-robot">
+<suite id="s1-s1" name="Testes" source="C:\Users\anton\OneDrive\Documentos\Cursos\Alura\robot-framework-testes-padrao-bdd\curso-robot\testes">
+<suite id="s1-s1-s1" name="Preenchimento Incorreto" source="C:\Users\anton\OneDrive\Documentos\Cursos\Alura\robot-framework-testes-padrao-bdd\curso-robot\testes\preenchimento_incorreto.robot">
+<test id="s1-s1-s1-t1" name="Verificar se quando um campo obrigatório não for preenchido corretamente, o sistema exibe uma mensagem de campo obrigatório" line="14">
+<kw name="Dado que eu acesse o Organo" owner="setup_teardown" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-04-06T11:03:17.112924" level="INFO">Opening browser 'Chrome' to base url 'http://localhost:3000/'.</msg>
+<arg>url=http://localhost:3000/</arg>
+<arg>browser=Chrome</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-04-06T11:03:17.112444" elapsed="1.141364"/>
+</kw>
+<status status="PASS" start="2026-04-06T11:03:17.111255" elapsed="1.143201"/>
+</kw>
+<kw name="Dado que clico no botão &quot;Criar card&quot;" owner="cadastro">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-04-06T11:03:18.256811" level="INFO">Clicking element 'id:form-botao'.</msg>
+<arg>${BOTAO_CARD}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-04-06T11:03:18.256016" elapsed="0.106115"/>
+</kw>
+<status status="PASS" start="2026-04-06T11:03:18.255156" elapsed="0.107265"/>
+</kw>
+<kw name="Então apresenta mensagens de erros nos campos obrigatórios" owner="cadastro">
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2026-04-06T11:03:18.395604" level="INFO">Element 'id:form-nome-erro' is displayed.</msg>
+<arg>${ERRO_NOME}</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="PASS" start="2026-04-06T11:03:18.363470" elapsed="0.032996"/>
+</kw>
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2026-04-06T11:03:18.416221" level="INFO">Element 'id:form-cargo-erro' is displayed.</msg>
+<arg>${ERRO_CARGO}</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="PASS" start="2026-04-06T11:03:18.397015" elapsed="0.019626"/>
+</kw>
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2026-04-06T11:03:18.435744" level="INFO">Element 'id:form-times-erro' is displayed.</msg>
+<arg>${ERRO_TIME}</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="PASS" start="2026-04-06T11:03:18.416946" elapsed="0.019278"/>
+</kw>
+<kw name="Element Text Should Be" owner="SeleniumLibrary">
+<msg time="2026-04-06T11:03:18.437818" level="INFO">Verifying element 'id:form-cargo-erro' contains exact text 'O campo cargo deve ser preenchido'.</msg>
+<arg>${ERRO_CARGO}</arg>
+<arg>O campo cargo deve ser preenchido</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<status status="PASS" start="2026-04-06T11:03:18.436597" elapsed="0.025826"/>
+</kw>
+<status status="PASS" start="2026-04-06T11:03:18.362846" elapsed="0.099764"/>
+</kw>
+<kw name="Fechar o navegador" owner="setup_teardown" type="TEARDOWN">
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-04-06T11:03:18.463903" elapsed="2.150228"/>
+</kw>
+<status status="PASS" start="2026-04-06T11:03:18.463077" elapsed="2.151284"/>
+</kw>
+<doc>Verifica se o sistema impede o envio do formulário vazio e exibe alertas.</doc>
+<status status="PASS" start="2026-04-06T11:03:17.086797" elapsed="3.527839"/>
+</test>
+<status status="PASS" start="2026-04-06T11:03:16.476352" elapsed="4.144159"/>
+</suite>
+<status status="PASS" start="2026-04-06T11:03:16.466818" elapsed="4.161672"/>
+</suite>
+<status status="PASS" start="2026-04-06T11:03:16.329214" elapsed="4.302233"/>
+</suite>
+<statistics>
+<total>
+<stat pass="1" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Curso-Robot" id="s1" pass="1" fail="0" skip="0">Curso-Robot</stat>
+<stat name="Testes" id="s1-s1" pass="1" fail="0" skip="0">Curso-Robot.Testes</stat>
+<stat name="Preenchimento Incorreto" id="s1-s1-s1" pass="1" fail="0" skip="0">Curso-Robot.Testes.Preenchimento Incorreto</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
